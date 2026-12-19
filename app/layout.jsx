@@ -1,6 +1,7 @@
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-
+import MobileNav from './components/MobileNav'
+import DesktopNav from './components/DesktopNav'
 const arabicFont = IBM_Plex_Sans_Arabic({
   variable: "--font-ibm-plex-arabic",
   subsets: ["arabic", "latin"],
@@ -28,11 +29,18 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block"
         />
       </head>
-      <body className="min-h-full flex flex-col ">
-       
+      <body>
+        <div className="flex min-h-screen">
+          <DesktopNav />
 
-          {children}
+          <main className="min-w-0 flex-1 pb-20 lg:pb-0">
+            {children}
+          </main>
+        </div>
+
+        <MobileNav />
       </body>
+
     </html>
   );
 }

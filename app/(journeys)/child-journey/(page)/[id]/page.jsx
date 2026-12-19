@@ -19,7 +19,7 @@ export default async function Page({ params }) {
     const data = await rawData.json();
 
     return (
-        <div className="flex flex-col gap-4 p-2 md:p-7">
+        <div className="flex flex-col gap-4 p-2 md:p-7 md:w-1/2  m-auto  mb-22">
             <WelcomeSection />
 
             <Suspense fallback={<Loading />}>
@@ -30,7 +30,7 @@ export default async function Page({ params }) {
                     <Card icon={<Baby />} title={data.levelTitle} content={null} />
                     : null}
                 {data.intro ?
-                    <Card icon={<PartyPopper />} title={null} content={data.intro} />
+                    <Card icon={null} title={null} content={data.intro} />
                     : null}
                 {data.physicalUpgrade ?
                     <Card icon={<PersonHeight />} title={'التطور الجسدي'} content={data.physicalUpgrade} />

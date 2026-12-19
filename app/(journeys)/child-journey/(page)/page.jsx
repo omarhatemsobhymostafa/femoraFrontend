@@ -6,8 +6,9 @@ import WelcomeSection from '../components/welcoming/WelcomeSection'
 export default function page() {
     return (
         <div className='p-2 md:p-4'>
-            <Suspense fallback={<Loading/>}>
-                <WelcomeSection/>
+            <WelcomeSection />
+
+            <Suspense fallback={<Loading />}>
                 <Navigation />
             </Suspense>
         </div>
