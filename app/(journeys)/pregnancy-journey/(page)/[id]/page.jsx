@@ -1,7 +1,14 @@
-import React from 'react'
 export const instant = false;
+import { Suspense } from 'react';
+import Card from '../../components/card/Card';
 import Navigation from './../../components/navigationBar/NavigationBar'
-export default async function page({ params }) {
+import Loading from '../../components/loadingPage/Loading';
+import {
+    Baby, FaceSlightlyFrowning, Person, StairsArrowUpRight, ScanFace, Sprout, Bed, MessageCircleMore
+    , ClipboardCheck, BookHeart, UserRoundStethoscope, CircleQuestionMark
+} from "lucide-react";
+import WelcomeSection from '../../components/welcoming/WelcomeSection';
+export default async function Page({ params }) {
     const { id } = await params;
 
     const rawData = await fetch(
@@ -11,54 +18,37 @@ export default async function page({ params }) {
 
     const data = await rawData.json();
 
-
     return (
-        <div>{
-            <div className="flex flex-col gap-4 p-4">
-                <div>
-                    <Navigation />
-                </div>
-                {data.weekNumber ?
-                    <div className='bg-zinc-800 rounded-2xl p-4'>
+        <div className="flex flex-col gap-4 p-2 md:p-7 md:w-1/2  m-auto  mb-22">
+            <WelcomeSection />
 
-                        <div>الاسبوع {data.weekNumber}</div>
-                    </div>
-                    : null}
+            <Suspense fallback={<Loading />}>
+                <div>
+                    <Navigation currentStageId={id} />
+                </div>
                 {data.babySize ?
-                    <div className='bg-zinc-800 rounded-2xl p-4'>
-                        <h2>حجم الجنين</h2>
-                        <div>{data.babySize}</div>
-                    </div>
+                    <Card icon={<Baby/>} title={'حجم الطفل'} content={data.babySize} />
                     : null}
                 {data.WhappenInBody ?
-                    <div className='bg-zinc-800 rounded-2xl p-4'>
-                        <h2>جسمي في هذا الاسبوع</h2>
-                        <div>{data.WhappenInBody}</div>
-                    </div>
+                    <Card icon={<Person />} title={'جسمي الان'} content={data.WhappenInBody} />
                     : null}
                 {data.sympotyms ?
-                    <div className='bg-zinc-800 rounded-2xl p-4'>
-                        <h2>الاعراض</h2>
-                        <div>{data.sympotyms}</div>
-                    </div>
+                    <Card icon={<FaceSlightlyFrowning />} title={'الأعراض'} content={data.sympotyms} />
                     : null}
                 {data.babyLooks ?
-                    <div className='bg-zinc-800 rounded-2xl p-4'>
-                        <h2>شكل الجنين</h2>
-                        <div>{data.babyLooks}</div>
-                    </div>
+                    <Card icon={<ScanFace />} title={'شكل الجنين'} content={data.babyLooks} />
+
                     : null}
                 {data.option1 ?
-                    <div className='bg-zinc-800 rounded-2xl p-4'>
-                        <div>{data.option1}</div>
-                    </div>
+                    <Card icon={null} title={null} content={data.option1} />
+
                     : null}
                 {data.option2 ?
-                    <div className='bg-zinc-800 rounded-2xl p-4'>
-                        <div>{data.option2}</div>
-                    </div>
+                    <Card icon={null} title={null} content={data.option2} />
+
                     : null}
-            </div>
-        }</div>
-    )
+            </Suspense>
+
+        </div>
+    );
 }

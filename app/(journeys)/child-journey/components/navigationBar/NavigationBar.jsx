@@ -1,7 +1,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import NavigationScroll from './NavigationScroll'
+import NavigationScroll from '../../../pregnancy-journey/components/navigationBar/NavigationScroll'
 
 export default async function NavigationBar({ currentStageId }) {
     const rawData = await fetch(
